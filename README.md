@@ -33,7 +33,7 @@ Plain Node.js 20 or newer. No packages, no database.
 | 1 | Hosting panel | Create a site with its own address, for example `s1.your-domain.com`. |
 | 2 | Your PC | Make a key: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | 3 | This folder | Copy `.env.example` to `.env` and fill in `HELPER_KEY` (the key), `MAX_BYTES` (how much disk it may use, in bytes) and `MAIN_ORIGIN` (the main site's address). |
-| 4 | Hosting panel | Upload `server.mjs`, `package.json`, `web.config` and `.env` into the site's root (`wwwroot`). |
+| 4 | Hosting panel | Upload `server.mjs`, `package.json`, `web.config` and `.env` into the site's root (`wwwroot`), or use Git deploy below and upload only `.env`. |
 | 5 | Browser | Open the helper's address. It should answer `{"app":"telecinema-helper"}`. |
 | 6 | Main admin → Storage servers | Add the address and the same key. The page should show its free space. |
 
@@ -41,6 +41,20 @@ To add more space later, repeat with another account.
 
 Logs are in `logs/` on the helper (switched on in `web.config`). Videos are in
 `files/`; the traffic counters are in `files/.stats.json`.
+
+## Update from GitHub (MonsterASP Git deploy)
+
+| Step | Where | What |
+|---|---|---|
+| 1 | Control Panel → Websites → the helper's site → **Git deploy** | Paste this repo's HTTPS address (ending in `.git`). A private repo also needs a GitHub personal access token. |
+| 2 | Same page | **Load**, choose `main`, type **Static**, then **Enable Git deploy**. |
+| 3 | Same page → **Protected files** | Add `.env` and `files/` (one per line), so the key and the videos are never touched. |
+| 4 | Same page | **Pull latest**, then **Publish**. Do this after every change. |
+| 5 | Optional (Premium plan) | **Deploy on push** plus the GitHub webhook the page shows, so every push publishes by itself. |
+
+Put `.env` on the site by hand once (it is not in the repo). After a publish,
+open the helper's address; if it still runs the old code, restart the site in
+the Control Panel.
 
 ## Run by hand (for testing)
 
