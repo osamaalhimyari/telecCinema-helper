@@ -90,3 +90,4 @@ when the link expires.
 | `DELETE /files/:name` | Main server | Delete a stored file. |
 | `GET /v/:name?exp=…&sig=…` | Viewers | The video, with seeking. |
 "# telecCinema-helper" 
+"# telecCinema-helper" 
